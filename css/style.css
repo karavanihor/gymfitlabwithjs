@@ -1,0 +1,947 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h1, h2, h3 {
+    margin-bottom: 1rem;
+}
+
+h4, h5, h6 {
+     margin-bottom: 0.5rem;
+}
+
+section {
+    padding: 4rem 0;
+}
+
+
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 1rem 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header .logo img {
+    height: 50px;
+}
+
+.header .navigation ul {
+    list-style: none;
+    display: flex;
+}
+
+.header .navigation ul li {
+    margin-left: 1.5rem;
+}
+
+.header .navigation ul li a {
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.header .navigation ul li a:hover,
+.header .navigation ul li a.active {
+    color: #007bff; /* Основний колір акценту */
+}
+
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #fff;
+}
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+
+.btn-light-grey {
+    display: block;
+    background-color: #e9ecef;
+    color: #333;
+    text-align: center;
+    padding: 0.9rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-light-grey:hover {
+    background-color: #d1d5db;
+}
+
+
+
+.footer {
+    background-color: #333;
+    color: #fff;
+    padding: 3rem 0 0 0;
+    text-align: left;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.footer-about h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.footer-about p {
+    max-width: 450px;
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.footer-contacts h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.footer-contacts p {
+    margin-bottom: 0.5rem;
+    color: #ccc;
+}
+
+.footer-contacts strong {
+    color: #fff;
+    display: inline-block;
+    margin-top: 0.5rem;
+}
+
+.footer-contacts address {
+    font-style: normal;
+}
+
+.footer-contacts a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-contacts a:hover {
+    color: #007bff;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #555;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+
+
+.hero {
+    position: relative;
+    color: #fff;
+    text-align: center;
+    padding: 6rem 0;
+    overflow: hidden;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: url('../images/hero-background.jpg'); 
+    background-size: cover;
+    background-position: center;
+    filter: blur(4px);
+    transform: scale(1.05);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.benefit-item {
+    background-color: #fff;
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.reviews {
+    background-color: #fff;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.review-item {
+    background-color: #f9f9f9;
+    padding: 2.5rem 2rem 1.5rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    border: 1px solid #eee;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.review-item::before {
+    content: '“';
+    position: absolute;
+    top: -10px;
+    left: 15px;
+    font-size: 5rem;
+    font-weight: bold;
+    color: #007bff;
+    opacity: 0.15;
+    line-height: 1;
+    z-index: 1;
+}
+
+.review-item p {
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    color: #444;
+    position: relative;
+    z-index: 2;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    flex-grow: 1;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.review-author img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 1rem;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.review-item h4 {
+    color: #333;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    text-align: left;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.news-item,
+.promo-item {
+    background-color: #fff;
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+
+
+.mission-statement {
+    background-color: #fff;
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.mission-statement h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.mission-statement p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: 0 auto;
+    color: #444;
+}
+
+.values-section,
+.space-section {
+    padding: 4rem 0;
+    background-color: #f9f9f9;
+}
+
+.values-section h2,
+.space-section h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.block-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 2.5rem;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.value-item {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 1.5rem;
+    min-height: 150px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.space-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.space-item {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    height: 200px;
+    border-radius: 5px;
+}
+
+
+
+.trainers-page {
+    background-color: #fdf7f7; 
+    padding: 4rem 0;
+}
+
+.trainers-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.trainers-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.trainers-header p {
+    font-size: 1.1rem;
+    max-width: 650px;
+    margin: 0 auto;
+    color: #555;
+    line-height: 1.6;
+}
+
+.trainers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.trainer-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    padding: 1.5rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.trainer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.trainer-photo {
+    width: 100%;
+    padding-top: 100%; /* Квадрат */
+    background-color: #e9ecef;
+    background-size: 40%;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #ddd;
+}
+
+.trainer-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.trainer-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.trainer-card .specialization {
+    color: #007bff;
+    font-weight: bold;
+}
+
+
+
+.page-intro {
+    text-align: center;
+    padding: 3rem 0;
+    background-color: #fff;
+}
+
+.page-intro h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-intro p {
+    font-size: 1.1rem;
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.pricing-container {
+    background-color: #fdf7f7; 
+    border: 1px solid #e6c0c0;
+    border-top: 3px solid #007bff; 
+    border-radius: 8px;
+    padding: 3rem 2rem;
+    margin: 3rem auto;
+    max-width: 1200px;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.pricing-card {
+    background-color: #fff;
+    border: 2px solid #e6c0c0; 
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s ease;
+}
+
+.pricing-card h3 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.features-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 2rem;
+    flex-grow: 1;
+}
+
+.features-list li {
+    margin-bottom: 0.75rem;
+    position: relative;
+    padding-left: 1.5rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+.features-list li::before {
+    content: '•';
+    color: #007bff;
+    font-weight: bold;
+    font-size: 1.2rem;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.pricing-card.best-offer {
+    border-color: #333;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    position: relative;
+    top: -10px;
+}
+
+.badge {
+    position: absolute;
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: #fff;
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.personal-training {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.personal-training h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.personal-training p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+
+.map-section {
+    background-color: #fdf7f7;
+    padding: 4rem 0;
+}
+
+.map-placeholder {
+    background-color: #e9ecef;
+    border-radius: 8px;
+    padding: 6rem 2rem;
+    text-align: center;
+    color: #555;
+    font-size: 1.2rem;
+    font-weight: bold;
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid #ddd;
+}
+
+.details-section {
+    background-color: #f0f0f0;
+    padding: 4rem 0;
+}
+
+.contact-details-block {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #333;
+}
+
+.contact-details-block p {
+    margin-bottom: 1.5rem;
+}
+
+.contact-details-block strong {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #222;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.contact-details-block a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.contact-details-block a:hover {
+    text-decoration: underline;
+}
+
+.sub-text {
+    font-size: 1rem;
+    color: #555;
+    display: block;
+    margin-top: -1.25rem;
+}
+
+.schedule-line {
+    margin: 0;
+    padding: 0;
+    line-height: 1.8;
+}
+
+.social-media-block {
+    margin-top: 3rem;
+}
+
+.social-media-block strong {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #222;
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.social-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: #555;
+    transition: fill 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+}
+
+.social-icon.facebook:hover {
+    background-color: #1877F2;
+}
+.social-icon.instagram:hover {
+    background-color: #E4405F;
+}
+.social-icon.telegram:hover {
+    background-color: #26A5E4;
+}
+
+.social-icon:hover svg {
+    fill: #fff;
+}
+
+
+
+.account-section {
+    background-color: #fdf7f7;
+    padding: 4rem 0;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.placeholder-box {
+    background-color: #e9ecef;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 8px;
+    padding: 8rem 2.5rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.placeholder-box p {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #555;
+    letter-spacing: 1px;
+}
+
+
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-about p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-contacts {
+        text-align: center;
+    }
+}
+
+/* --- Стилі для Галереї (about.html) --- */
+.space-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Щоб фото не розтягувались */
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-image:hover {
+    transform: scale(1.03); /* Легке збільшення при наведенні */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+/* --- Стилі для Лайтбоксу (НОВІ) --- */
+#lightbox-overlay {
+    position: fixed; /* Поверх всього */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Затемнення */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    
+    /* Сховано за замовчуванням */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Клас, який додає JS для показу */
+#lightbox-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#lightbox-container {
+    position: relative;
+    max-width: 95%;   /* <== Змінено з 90% */
+    max-height: 95%;  /* <== Змінено з 90% */
+}
+
+#lightbox-image {
+    max-width: 100%;
+    max-height: 90vh; /* <== Змінено з 80vh (це головна зміна) */
+    border-radius: 5px;
+}
+
+/* Кнопки (Закрити, Вліво, Вправо) */
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1001;
+    transition: color 0.2s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    color: #007bff; /* Колір вашого акценту */
+}
+
+.lightbox-close {
+    top: -15px;
+    right: 0px;
+    font-size: 3rem;
+}
+
+.lightbox-prev {
+    left: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-next {
+    right: -50px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+/* --- Стилі для "Липкого" Хедера (Sticky Header) --- */
+.header.sticky {
+    position: fixed; /* Прибиває хедер до екрану */
+    top: 0;          /* Розміщує його вгорі */
+    left: 0;
+    width: 100%;     /* Змушує його зайняти всю ширину */
+    z-index: 999;    /* Гарантує, що він буде поверх іншого контенту */
+    
+    /* Додамо трохи стилю, щоб "відірвати" його від фону */
+    background-color: #ffffff; /* Завжди білий фон */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Тінь */
+    
+    /* Плавна анімація появи */
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Анімація виїжджання хедера */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+/* ==================================================================
+   7. СТИЛІ ДЛЯ МОДАЛЬНОГО ВІКНА ЦІНИ (PRICING.HTML)
+   ================================================================== */
+
+/* Використовуємо той самий стиль оверлею, що й для тренерів */
+#price-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#price-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Ми використовуємо клас .booking-modal з вікна тренерів,
+  тому нам не потрібно дублювати стилі для .modal-close, .form-group і т.д.
+  Додамо лише стилі для нового блоку .order-details
+*/
+.order-details {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    border: 1px solid #eee;
+}
+
+.order-details p {
+    font-size: 1.1rem;
+    color: #333;
+    margin: 0.5rem 0;
+}
+
+.order-details strong {
+    font-size: 1.3rem;
+    color: #007bff; /* Колір акценту */
+}
+
+/* Якщо у вас немає загального класу .btn-submit,
+  додайте цей код. Якщо є, цей крок не потрібен.
+*/
+.btn-submit {
+    width: 100%;
+    padding: 0.9rem;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+.btn-submit:hover {
+    background-color: #0056b3;
+}
+.booking-modal {
+    background-color: #fff;
+    padding: 2.5rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    overflow: hidden; /* <== ДОДАЙТЕ ЦЕЙ РЯДОК */
+}
